@@ -1,0 +1,45 @@
+import tkinter as tk
+from tkinter import messagebox
+
+def agregar_item():
+    item = entrada.get()
+    if item.strip():
+        # Insertar al final de la lista
+        lista.insert(tk.END, item)
+        # Limpiar el cuadro de texto
+        entrada.delete(0, tk.END)
+    else:
+        messagebox.showwarning("Campo vacío", "Por favor escribe algo.")
+
+def eliminar_seleccionado():
+    try:
+        # Obtener el índice del elemento seleccionado
+        indice = lista.curselection()
+        # Eliminar el elemento por su índice
+        lista.delete(indice)
+    except:
+        messagebox.showwarning("Atención", "Selecciona un elemento para eliminar.")
+
+# Configuración de la ventana
+ventana = tk.Tk()
+ventana.title("Mi Lista de Tareas")
+ventana.geometry("350x450")
+
+# Sección de Entrada
+tk.Label(ventana, text="Nuevo elemento:", font=("Arial", 10, "bold")).pack(pady=10)
+entrada = tk.Entry(ventana, width=30)
+entrada.pack(pady=5)
+
+# Botón Agregar
+btn_add = tk.Button(ventana, text="Añadir Elemento", command=agregar_item, bg="#4CAF50", fg="white")
+btn_add.pack(pady=5)
+
+# Listbox para mostrar los elementos
+lista = tk.Listbox(ventana, width=40, height=10, font=("Arial", 11))
+lista.pack(pady=20, padx=10)
+
+# Botón Eliminar
+btn_delete = tk.Button(ventana, text="Eliminar Seleccionado", command=eliminar_seleccionado, bg="#f44336", fg="white")
+btn_delete.pack(pady=5)
+
+ventana.mainloop()
